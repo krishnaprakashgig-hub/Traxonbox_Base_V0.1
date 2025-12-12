@@ -1,10 +1,13 @@
 import { FeedbackService } from '../feedback.service';
+import { InMemoryStorageService } from '../../../shared/storage';
 
 describe('FeedbackService', () => {
   let feedbackService: FeedbackService;
+  let storage: InMemoryStorageService;
 
   beforeEach(() => {
-    feedbackService = new FeedbackService();
+    storage = new InMemoryStorageService();
+    feedbackService = new FeedbackService(storage);
   });
 
   it('should create feedback', () => {

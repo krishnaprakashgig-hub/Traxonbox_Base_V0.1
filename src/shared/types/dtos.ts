@@ -125,3 +125,74 @@ export class TrackingEventResponseDTO {
   details?: string;
   createdAt!: Date;
 }
+
+export class IngestOrderDTO {
+  @IsString()
+  userId!: string;
+
+  @IsString()
+  orderNumber!: string;
+
+  @IsNumber()
+  @IsOptional()
+  confidence?: number;
+
+  @IsArray()
+  @IsOptional()
+  lowConfidenceFields?: string[];
+
+  @ValidateNested()
+  @Type(() => CreateOrderDTO)
+  order!: CreateOrderDTO;
+
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => CreateShipmentDTO)
+  @IsOptional()
+  shipments?: CreateShipmentDTO[];
+}
+
+export class UserCorrectionDTO {
+  @IsString()
+  userId!: string;
+
+  @IsString()
+  parsedOrderId!: string;
+
+  @IsString()
+  fieldName!: string;
+
+  @IsOptional()
+  originalValue?: unknown;
+
+  correctedValue!: unknown;
+
+  @IsString()
+  @IsOptional()
+  reason?: string;
+}
+
+export class DeliveryAlertDTO {
+  @IsString()
+  shipmentId!: string;
+
+  @IsString()
+  alertType!: 'address_issue' | 'delivery_delay' | 'custom_review' | 'high_value';
+
+  @IsString()
+  severity!: 'low' | 'medium' | 'high';
+
+  @IsString()
+  message!: string;
+}
+
+export class ParsedOrderResponseDTO {
+  id!: string;
+  rawData!: Record<string, unknown>;
+  order!: OrderResponseDTO;
+  shipments!: ShipmentResponseDTO[];
+  lowConfidenceFields!: string[];
+  confidence!: number;
+  createdAt!: Date;
+  updatedAt!: Date;
+}
